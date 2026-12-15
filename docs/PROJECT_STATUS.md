@@ -1,3 +1,23 @@
+# 2026-12-15 — CR-026 Daxonet Personal Workspace delivered to GitHub; CI 109/109; native Sites release not performed
+
+**CURRENT GITHUB DELIVERY: COMPLETE.** The new requirements were implemented in Chat mode, [PR #28](https://github.com/jaronhoh/Task-Tracker/pull/28) was merged to `main` as commit `6a5042df541a913cc83dfdccc42895b4f321fb11` (exact tested head `8cd2583153f63d0727adb318cccf9ea7cdbb1250`). [CI #49456632509](https://github.com/jaronhoh/Task-Tracker/actions/runs/49456632509) passed TypeScript, Vite/React build, **20 frontend + 69 API/D1 + 20 Chromium = 109/109 tests**, and final Vinext/Sites framework build.
+
+| Requirement | Implemented GitHub result |
+|---|---|
+| Product identity | Browser title and app header **Daxonet Personal Workspace**. Keep **Task Tracker** and **Log Time** as workspaces. |
+| Version | Package and lockfile `0.2.0`; header shows **v0.2.0** sourced from bundled build; existing footer shows actual app build metadata in MYT. This is **not** a native Sites deployment version. |
+| Header navigation | Task Tracker / Log Time share the logo's top header row at desktop and mobile; theme toggle retained. |
+| Deleted | Dedicated all-history Deleted Task Tracker view with search, sort, pagination and export. Existing week-based Deleted status card unchanged; no hard deletes. |
+| Time pickers | One visible time value field with selectable Hour / Minute / AM/PM popover for Log Time Start/End and Task Close/Delete/Edit Time. Preserve `HH:mm` 24-hour API storage, validation and explicit Save Time. |
+| Log Time field order | Task Title * appears before Customer Name *; linked-task fill and custom tasks preserved. |
+| Scope and validation | [PRD §13](https://github.com/jaronhoh/Task-Tracker/blob/main/docs/PRD_PHASE2_LOG_TIME_2026-10-19.md) and Chromium tests for 390px/1440px, Deleted history and Close/Delete picker deferred persistence; all passed. |
+
+**Not a Sites deployment:** No native Sites saved version, deployment ID, source sync, D1 migration, production DB write, Site URL or Owner-only configuration update was performed in this Chat. Previous Work-reported original Site `appgprj_6ad0f51ede5c8191bb6ab29c1b9b8979` active saved v15 and latest saved source v16 are **historical observations, not newly reverified**. GitHub `main` does not automatically publish that Site. Do not close historic [Issue #25](https://github.com/jaronhoh/Task-Tracker/issues/25) merely because CR-026 code merged. Work mode was **not used**, respecting the user's Chat-first instruction.
+
+**Evidence:** GitHub CI/merge/source = **verified in Chat**; live Sites deployment = **not performed/not independently verified**. Release only through a supported and authorized original-Site source-sync/build/publish path, with D1 preservation checks; do not re-publish stale saved v16 by default.
+
+---
+
 # 2026-11-06 — CR-025 release blocked by missing original-Site source sync/push and build artifact
 
 **CURRENT RELEASE BLOCKER (user-relayed ChatGPT Work read-only verification; no new deployment):** [PR #26](https://github.com/jaronhoh/Task-Tracker/pull/26) is merged into GitHub `main` (merge SHA `41b66fceb74fc267f076a9307fe0120be829188a`); 108/108 [exact-head CI](https://github.com/jaronhoh/Task-Tracker/actions/runs/42150978484) passed. However, the available Sites tools **cannot** transfer `main/sites/react-d1/` into the **existing Site's configured source repository/branch**, push the matching remote HEAD, or produce the matching Sites build archive. The Sites `save version` operation requires the configured source-branch HEAD SHA and corresponding build artifact, so a GitHub merge SHA or `.openai/hosting.json` Project ID cannot substitute. Available native actions to save and deploy **already-synced / already-saved** versions are insufficient.
