@@ -17,7 +17,7 @@ This is an **append-only** PRD. Historic acceptance text remains for traceabilit
 | §8 CR-017–019 | Released at Sites v14 | Independent search, Edit ordinary-field Auto Save, explicit atomic Save Time, row double-click/Enter; **old Edit/Delete table-action claims are superseded by §9**. |
 | §9 CR-020/021 | Released at Sites v15 | `Date | Hours` heading; five-column Log Time table with no Actions/Edit/Delete buttons. |
 | §10 CR-022/023 & H0–H4 | **Draft PR #20; NOT LIVE** | New Deleted this-Malaysia-week card uses task End; 12-hour picker; reliability, backup/access, touch/midnight and maintenance. Do not claim published until a new native Sites release is verified. |
-| §14 CR-027 — Log Time comment column and Task Title dropdown headers | **Implementation pending CI / native deployment** | Six-column Log Time table with saved comment; labeled Task Title / Task Description / Customer Name columns in both editors; no new data fields. |
+| §14 CR-027 — Log Time comment column and Task Title dropdown headers | **MERGED: PR #29; CI 109/109 PASS; Sites deployment pending** | Six-column Log Time table with saved comment; labeled Task Title / Task Description / Customer Name columns in both editors; no new data fields. |
 | §13 CR-026 — Daxonet Personal Workspace UI | **DEPLOYED: Sites v17, 2026-12-15 11:57 MYT; CI 109/109 PASS** | Rename application, show bundled app version, keep workspace tabs aligned with logo including mobile; dedicated Deleted history; unified AM/PM time picker for Log Time and Close/Delete; Task Title above Customer. |
 | §12 CR-025 — Header tabs + minimal footer | **Included in Sites v17 release per recorded source mapping; CR-025 CI 108/108 PASS** | Header workspace tabs moved right; header badges removed; footer displays bundled app version and actual build time. Sites version remains separately tracked. |
 | §11 CR-024 — Internal API Only | **Request guards TESTED in draft; native Owner authorization NOT VERIFIED** | No public/third-party API offering; preserve strictly protected same-site React→D1 internal endpoints; verify owner-only API authorization separately for all routes. |
@@ -433,3 +433,10 @@ Supersedes the pre-deployment status in §12 and §13.5. Per the latest [PROJECT
 - App package version advances from 0.2.0 to 0.2.1; the native Sites deployment version remains separate. No D1 migrations, API or persistence changes.
 
 **Acceptance:** Chromium tests at 1440px/390px in light and dark themes cover the six-column table, multiline saved comment, search, original task preservation, date group span, scroll container, aligned dropdown headers in both dialogs, non-selectable headings, and existing linked/custom edit flows. Require successful CI before merge. No production deployment is implied by merge.
+
+
+### 14.1 Delivery evidence
+
+- [PR #29](https://github.com/jaronhoh/Task-Tracker/pull/29) merged into main as `c957f195947066d0021571bc5ab08e6238b642dc`.
+- [CI #49462374899](https://github.com/jaronhoh/Task-Tracker/actions/runs/49462374899) SUCCESS at tested head `15d1bfe2161f0611ac3fd8c5eaba6f056a9a3133`: 20 frontend/model + 69 API/D1 + 20 Chromium = **109/109 pass**; final framework build passed. All seven changed files were compared against the merge commit and are byte-identical.
+- Native Sites deployment **not performed** in Chat. Last documented production remains Sites v17 / App v0.2.0; CR-027 candidate is App v0.2.1. Work deployment must use the original project's source workflow and verify source mapping, URL, Owner-only policy and D1 binding.
