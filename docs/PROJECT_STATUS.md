@@ -1,3 +1,14 @@
+# 2026-12-15 — CR-026 Daxonet Personal Workspace v0.2.0 deployed to production
+
+[Original Site](https://task-tracker-jaron-migration.jaron-hoh.chatgpt.site/) · **Sites v17** · published successfully at 11:57 MYT. This supersedes the earlier pending-release notes below.
+
+- Reused the 109/109 results for [PR #28](https://github.com/jaronhoh/Task-Tracker/pull/28) and verified [merged CI](https://github.com/jaronhoh/Task-Tracker/actions/runs/49457008415). GitHub source `6a5042df541a913cc83dfdccc42895b4f321fb11`, Sites source `7c02c9028446af6466be024840439604dc322a25`.
+- The production build and archive succeeded. Deployment `appgdep_6b20ba8050048191a0d9945917a2d71d` matches saved v17 and its source commit. The stored archive contains 69 files.
+- Verified unchanged URL, Owner-only policy and D1 DB binding. Five tables remained visible and the revision and task sequence matched before and after publication. No migration or production edits. No full row comparison.
+- Live browser checks confirmed the new heading, v0.2.0, task loading, Deleted navigation, Log Time, Task Title above Customer Name and the Start Time picker. Closed without saving. Anonymous API denial and write flows were not independently tested.
+
+---
+
 # 2026-12-15 — CR-026 Daxonet Personal Workspace delivered to GitHub; CI 109/109; native Sites release not performed
 
 **Post-merge verification:** [`main` push CI #49457008415](https://github.com/jaronhoh/Task-Tracker/actions/runs/49457008415) also completed **SUCCESS** on merged commit `6a5042df541a913cc83dfdccc42895b4f321fb11`, including Chromium/browser regression and final framework build. No Sites release implied.
