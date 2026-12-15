@@ -1,3 +1,14 @@
+# 2026-12-15 — CR-027 Daxonet Personal Workspace v0.2.1 deployed to production
+
+[Original Site](https://task-tracker-jaron-migration.jaron-hoh.chatgpt.site/) · **Sites v18** · 12:31 MYT. This release supersedes the pending status below.
+
+- Reused [109/109 CI results](https://github.com/jaronhoh/Task-Tracker/actions/runs/49462374899) for [PR #29](https://github.com/jaronhoh/Task-Tracker/pull/29). All six changed Site files matched the GitHub release commit `c957f195947066d0021571bc5ab08e6238b642dc` by blob hash.
+- Built and archived Sites source `cb4d40f5e2c9cab8df847c9ecea336de5368b821`. Deployment `appgdep_6b20c27960ac81919c1c67128af19ecc` succeeded and matched saved v18.
+- Verified live v0.2.1 and the six-column Log Time table with **Task Description / Comment** immediately after **Task Title**. Opened the Task Title dropdown separately in **New Log Time** and **Edit Log Time**. Both displayed **Task Title**, **Task Description**, **Customer Name** in order. Closed both without changes.
+- Original URL and Owner-only policy unchanged. D1 retained all five tables. Revision and task sequence matched before deployment and after browser checks. No migration, production edits or full row comparison.
+
+---
+
 # 2026-12-15 — CR-027 Log Time comment column and task selector headers merged; App v0.2.1; deployment pending
 
 **GitHub delivery complete.** [PR #29](https://github.com/jaronhoh/Task-Tracker/pull/29) squash-merged to main as `c957f195947066d0021571bc5ab08e6238b642dc`. [CI #49462374899](https://github.com/jaronhoh/Task-Tracker/actions/runs/49462374899) SUCCESS at tested head `15d1bfe2161f0611ac3fd8c5eaba6f056a9a3133`: 20 frontend + 69 API/D1 + 20 Chromium tests = **109/109**; TypeScript and final framework build passed. All seven changed files were verified byte-identical between tested head and merge commit.
