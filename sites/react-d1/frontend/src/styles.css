@@ -120,3 +120,18 @@ main > * { min-width: 0; }
 .customer-count-badge { flex:0 0 auto; gap:.375rem; color:var(--foreground); background:var(--card); font-size:11px; line-height:1.5; }
 .customer-summary:focus-visible { outline:2px solid var(--link); outline-offset:-2px; }
 @media(max-width:640px) { .group-header { gap:.5rem; } .group-header .group-toggle { font-size:11px; gap:.25rem; } .group-header .group-count-badge { padding:1px 6px; min-width:20px; } .customer-summary { padding-left:.5rem; } }
+
+/* Daxonet navigation: workspaces stay horizontally aligned with logo on phones. */
+.brand-title { overflow-wrap: anywhere; line-height: 1.18; }
+.brand-header { min-width: 0; }
+.header-app-version { display: block; line-height: 1.1; margin-top: .15rem; }
+@media (max-width: 640px) {
+  .app-header { grid-template-columns: minmax(0, 1fr) auto auto; padding-left: .6rem; padding-right: .6rem; gap: .35rem; }
+  .header-workspaces { grid-row: 1; grid-column: 2; justify-self: end; overflow: visible; }
+  .header-workspaces .line-tabs .view-tab { padding: .6rem .34rem; font-size: .66rem; }
+  #themeToggle { grid-column: 3; grid-row: 1; }
+  .brand-title { font-size: .75rem; }
+}
+.clock-trigger:hover { background: var(--highlight); }
+.clock-trigger:focus-visible { outline: 2px solid var(--link); outline-offset: 1px; }
+.clock-options { min-width: 15rem; }
