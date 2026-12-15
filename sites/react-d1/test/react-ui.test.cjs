@@ -1,9 +1,11 @@
 'use strict';
 async function selectLogTime(page,id,time){
  const hour24=Number(time.slice(0,2)),hour12=String(hour24%12||12).padStart(2,'0')
+ await page.locator('#'+id).click()
  await page.locator('#'+id+'Hour').selectOption(hour12)
  await page.locator('#'+id+'Minute').selectOption(time.slice(3,5))
  await page.locator('#'+id+'Period').selectOption(hour24>=12?'PM':'AM')
+ await page.locator('#'+id+'Done').click()
 }
 
 
