@@ -7,6 +7,8 @@
 - Verified unchanged URL, Owner-only policy and D1 DB binding. Five tables remained visible and the revision and task sequence matched before and after publication. No migration or production edits. No full row comparison.
 - Live browser checks confirmed the new heading, v0.2.0, task loading, Deleted navigation, Log Time, Task Title above Customer Name and the Start Time picker. Closed without saving. Anonymous API denial and write flows were not independently tested.
 
+- Release records reconciled: PRD §13.6 records Sites v17; legacy [Issue #25](https://github.com/jaronhoh/Task-Tracker/issues/25) closed as completed for CR-025 release tracking. GitHub ancestry confirms PR #26 is included in the release commit (behind 0). This does not expand the production verification scope stated above.
+
 ---
 
 # 2026-12-15 — CR-026 Daxonet Personal Workspace delivered to GitHub; CI 109/109; native Sites release not performed
