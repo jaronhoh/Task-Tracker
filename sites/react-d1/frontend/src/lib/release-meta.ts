@@ -22,3 +22,6 @@ export function formatRelease(info: BuildInfo | undefined): string {
 export const releaseLabel = formatRelease(
   typeof __TASK_TRACKER_BUILD__ === 'undefined' ? undefined : __TASK_TRACKER_BUILD__
 )
+
+export const releaseVersion = typeof __TASK_TRACKER_BUILD__ === 'undefined'
+  ? 'unavailable' : (__TASK_TRACKER_BUILD__.version || 'unavailable').replace(/^v/i, '')
