@@ -17,6 +17,7 @@ This is an **append-only** PRD. Historic acceptance text remains for traceabilit
 | §8 CR-017–019 | Released at Sites v14 | Independent search, Edit ordinary-field Auto Save, explicit atomic Save Time, row double-click/Enter; **old Edit/Delete table-action claims are superseded by §9**. |
 | §9 CR-020/021 | Released at Sites v15 | `Date | Hours` heading; five-column Log Time table with no Actions/Edit/Delete buttons. |
 | §10 CR-022/023 & H0–H4 | **Draft PR #20; NOT LIVE** | New Deleted this-Malaysia-week card uses task End; 12-hour picker; reliability, backup/access, touch/midnight and maintenance. Do not claim published until a new native Sites release is verified. |
+| §13 CR-026 — Daxonet Personal Workspace UI | **Development PR #28; awaiting CI; NOT DEPLOYED** | Rename application, show bundled app version, keep workspace tabs aligned with logo including mobile; dedicated Deleted history; unified AM/PM time picker for Log Time and Close/Delete; Task Title above Customer. |
 | §12 CR-025 — Header tabs + minimal footer | **GitHub PR #26 MERGED; CI 108/108 PASS; NOT DEPLOYED** | Header workspace tabs moved right; header badges removed; footer displays bundled app version and actual build time. Sites version remains separately tracked. |
 | §11 CR-024 — Internal API Only | **Request guards TESTED in draft; native Owner authorization NOT VERIFIED** | No public/third-party API offering; preserve strictly protected same-site React→D1 internal endpoints; verify owner-only API authorization separately for all routes. |
 
@@ -380,3 +381,38 @@ It does **not** prove that a **logged-in non-Owner** would be rejected, nor that
 - **Tests:** [Sites React acceptance Actions #42150978484](https://github.com/jaronhoh/Task-Tracker/actions/runs/42150978484) success: TypeScript, React build, React/model tests **20**, API/D1 **69**, Chromium browser tests **19**; total **108/108**, 0 failures. Chromium covers 1440/390 widths, theme retention, header navigation, removed text, fixed footer, and no duplicate tabs.
 - **Scope:** `frontend/src/App.tsx`, `frontend/src/styles.css`, `frontend/src/lib/release-meta.ts`, `frontend/vite.config.ts` and scoped automated tests. **No D1 schema change.**
 - **Native Sites:** **NOT DEPLOYED** by GitHub merge. Existing production active **saved v15** after explicit rollback; latest saved source **v16** is separate. Future Work/Sites deployment must verify the actual original-Site hosted source and requires explicit user intent.
+
+## 13. CR-026 — Daxonet Personal Workspace UI changes (2026-12-15)
+
+**Source:** New direct user request dated 2026-12-15. **Delivery policy:** implement and update GitHub in current Chat; Work only when genuinely necessary for actual Sites deployment. Keep original Site, Owner-only restrictions and D1 `DB`.
+
+### 13.1 Product identity and navigation
+
+- Application name / browser title: **Daxonet Personal Workspace**. Individual navigation tabs retain the labels **Task Tracker** and **Log Time**.
+- Display a visible app code version next to the brand and retain the existing footer showing `App vX.Y.Z · Updated YYYY-MM-DD HH:mm MYT`. The version is the running build/package number, **not** the native Sites saved/deployed version.
+- The Task Tracker and Log Time workspace tabs remain on the **same header row as the logo** at desktop and phone widths. Preserve the theme switcher and avoid horizontal page overflow; small screens may condense typography.
+
+### 13.2 Deleted Task block and view
+
+- Preserve the existing **Deleted** week-based summary filter and soft-delete status. Add a dedicated **Deleted** Task Tracker view/tab exposing **all historically deleted tasks**, irrespective of the current Malaysia week; permit search, sort, pagination and export.
+- Dedicated view displays deleted records without physically deleting D1 rows. Existing task restore/edit capabilities remain available through authorized flows.
+
+### 13.3 Unified selectable time entry and form order
+
+- Log Time creation/edit uses **one visible time value field per Start/End**. Activating the field opens a selector with **Hour, Minute, AM/PM** options; AM/PM is chosen from a list, not typed. Preserve minute-level precision, `HH:mm` API payload, Malaysia timezone, duration calculation, validation and existing Save Time semantics.
+- Task **Close/Delete** (and Edit Time) uses the **same shared time-field picker**, with an explicit date field as appropriate and existing Created/End chronological validation. Save is explicit; no status or time changes until submission.
+- In Log Time creation/edit, **Task Title *** appears **before Customer Name ***. Selecting a linked Task continues automatically filling and locking the Customer field; custom task selection remains supported.
+
+### 13.4 Acceptance criteria
+
+- **AC-CR-026-01:** Brand and document title read `Daxonet Personal Workspace`, version is visible and matches bundle `package.json`; no confusion with native Sites versions.
+- **AC-CR-026-02:** At 390px and 1440px widths, both workspace tabs appear on the logo row, are usable via keyboard/touch, and do not cause horizontal page overflow.
+- **AC-CR-026-03:** Deleted history shows all status-`Deleted` tasks across weeks and searches/sorts/exports without changing persistent records; weekly Deleted card retains existing week-End semantics.
+- **AC-CR-026-04:** Log Time Start/End and Task Close/Delete time fields display a single 12-hour time value and allow selection of hour/minute/AM-PM without typing; backend data remains 24-hour HH:mm and invalid time ranges are refused.
+- **AC-CR-026-05:** Log Time Task Title precedes Customer Name, retains linked-task auto-fill, custom task entry and automatic saving rules.
+- **AC-CR-026-06:** No D1 schema changes, production data mutation, URL/Owner-only access changes or Sites publishing as a side effect of GitHub implementation. Original-Site deployment must be separately validated and reported.
+
+### 13.5 Delivery status
+
+- GitHub development branch: `feat/daxonet-workspace-ui-20261215`; PR [#28](https://github.com/jaronhoh/Task-Tracker/pull/28).
+- CI and merge: **pending verification** at drafting time. Production native Sites version/deployment: **not changed by this GitHub work**.

@@ -1,6 +1,7 @@
 import { useRef, useState, useEffect, type ReactNode } from 'react'
 import { X, Plus } from 'lucide-react'
 import { SearchPicker, colorOption } from './SearchPicker'
+import { ClockPicker } from './ClockPicker'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
@@ -95,5 +96,48 @@ function CustomerRow({customer,customers,save,remove,error}:{customer:Customer;c
 }
 export function TimeEditor({task,special,refresh,onClose,notify}:{task:Task;special?:Status;refresh:()=>Promise<void>;onClose:()=>void;notify:(s:string)=>void}) {
   const [created,setCreated]=useState(toInput(task.created)),[end,setEnd]=useState(special?'':toInput(task.end)),[status,setStatus]=useState<Status>(special??task.status),[error,setError]=useState(''),[busy,setBusy]=useState(false)
-  return <Modal id="timeDialog" title={special?'Close Task':'Edit Time'} description="Malaysia Time · UTC+08:00. Changes save together only after Save Time." wide={false} onClose={onClose} returnId={special?'taskStatus':'editTimeBtn'}><form id="timeForm" className="grid gap-4" onSubmit={async e=>{e.preventDefault();if(busy)return;const start=special?task.created:fromInput(created)!;let finish=fromInput(end);if(ACTIVE.has(status)&&!ACTIVE.has(task.status))finish=null;if(special&&ACTIVE.has(status)){setError('Choose Closed or Deleted to complete this confirmation flow.');return}if(ACTIVE.has(status)&&finish){setError('You entered End for an Active Task. Choose Closed or Deleted before saving.');return}if(!ACTIVE.has(status)&&!finish){setError('Closed and Deleted Tasks require End.');return}if(finish&&epoch(finish)<epoch(start)){setError('End cannot be earlier than Created.');return}setBusy(true);try{await api(`/api/tasks/${encodeURIComponent(task.taskId)}/time`,{method:'PATCH',body:JSON.stringify(special?{end:finish,status}:{created:start,end:finish,status})});await refresh();notify(`Time saved for ${task.taskId}.`);onClose()}catch(e){setError((e as Error).message)}finally{setBusy(false)}}}><p id="timeTaskLabel" className="text-sm text-muted-foreground">{task.taskId} · {task.taskTitle}</p><label>Created<Input id="timeCreated" type="datetime-local" required disabled={!!special} value={created} onChange={e=>setCreated(e.target.value)}/></label><label>End<Input id="timeEnd" type="datetime-local" required={!ACTIVE.has(status)} value={end} onChange={e=>setEnd(e.target.value)}/></label><label>Status<SearchPicker id="timeStatus" label="Status" value={status} options={STATUSES.map(s=>({value:s,label:s}))} onChange={value=>setStatus(value as Status)}/></label><ErrorText id="timeDialogError" error={error}/><div className="flex justify-end gap-2"><Button type="button" variant="outline" data-close="timeDialog" onClick={onClose}>Cancel</Button><Button type="submit" disabled={busy}>Save Time</Button></div></form></Modal>
+  const datePart=(value:string)=>value.split('T')[0]??''
+  const timePart=(value:string)=>value.split('T')[1]??''
+  const validDateTime=(value:string)=>/^\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d$/.test(value)
+  function updateDate(value:string, current:string, setter:(value:string)=>void){setter(value+'T'+timePart(current))}
+  function updateClock(value:string, current:string, setter:(value:string)=>void){setter(datePart(current)+'T'+value)}
+  async function saveTime(e:React.FormEvent) {
+    e.preventDefault()
+    if(busy)return
+    if(!special&&!validDateTime(created)){setError('Created requires a valid date and time.');return}
+    const start=special?task.created:fromInput(created)!
+    let finish=validDateTime(end)?fromInput(end):null
+    if(ACTIVE.has(status)&&!ACTIVE.has(task.status))finish=null
+    if(special&&ACTIVE.has(status)){setError('Choose Closed or Deleted to complete this confirmation flow.');return}
+    if(ACTIVE.has(status)&&finish){setError('You entered End for an Active Task. Choose Closed or Deleted before saving.');return}
+    if(!ACTIVE.has(status)&&!finish){setError('Closed and Deleted Tasks require an End date and time.');return}
+    if(finish&&epoch(finish)<epoch(start)){setError('End cannot be earlier than Created.');return}
+    setBusy(true)
+    try {
+      await api(`/api/tasks/${encodeURIComponent(task.taskId)}/time`,{method:'PATCH',body:JSON.stringify(special?{end:finish,status}:{created:start,end:finish,status})})
+      await refresh();notify(`Time saved for ${task.taskId}.`);onClose()
+    } catch(e) {setError((e as Error).message)} finally {setBusy(false)}
+  }
+  return <Modal id="timeDialog" title={special==='Deleted'?'Delete Task':special?'Close Task':'Edit Time'} description="Malaysia Time · UTC+08:00. Choose a date and a time (with selectable AM/PM). Changes save together only after Save Time." wide={false} onClose={onClose} returnId={special?'taskStatus':'editTimeBtn'}>
+    <form id="timeForm" className="grid gap-4" onSubmit={e=>void saveTime(e)}>
+      <p id="timeTaskLabel" className="text-sm text-muted-foreground">{task.taskId} · {task.taskTitle}</p>
+      <fieldset className="grid gap-2" disabled={!!special}>
+        <legend className="mb-2 text-sm font-medium">Created</legend>
+        <div className="grid gap-2 grid-cols-2">
+          <label>Date<Input id="timeCreatedDate" type="date" required={!special} value={datePart(created)} onChange={e=>updateDate(e.target.value,created,setCreated)}/></label>
+          <div><p className="mb-2 text-sm font-medium">Time</p><ClockPicker id="timeCreatedClock" label="Created Time" value={timePart(created)} onChange={value=>updateClock(value,created,setCreated)} disabled={!!special}/></div>
+        </div>
+      </fieldset>
+      <fieldset className="grid gap-2">
+        <legend className="mb-2 text-sm font-medium">End</legend>
+        <div className="grid gap-2 grid-cols-2">
+          <label>Date<Input id="timeEndDate" type="date" required={!ACTIVE.has(status)} value={datePart(end)} onChange={e=>updateDate(e.target.value,end,setEnd)}/></label>
+          <div><p className="mb-2 text-sm font-medium">Time</p><ClockPicker id="timeEndClock" label="End Time" value={timePart(end)} onChange={value=>updateClock(value,end,setEnd)}/></div>
+        </div>
+      </fieldset>
+      <label>Status<SearchPicker id="timeStatus" label="Status" value={status} options={STATUSES.map(s=>({value:s,label:s}))} onChange={value=>setStatus(value as Status)}/></label>
+      <ErrorText id="timeDialogError" error={error}/>
+      <div className="flex justify-end gap-2"><Button type="button" variant="outline" data-close="timeDialog" onClick={onClose}>Cancel</Button><Button type="submit" disabled={busy}>Save Time</Button></div>
+    </form>
+  </Modal>
 }

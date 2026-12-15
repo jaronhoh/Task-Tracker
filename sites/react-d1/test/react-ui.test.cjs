@@ -1,9 +1,11 @@
 'use strict';
 async function selectLogTime(page,id,time){
  const hour24=Number(time.slice(0,2)),hour12=String(hour24%12||12).padStart(2,'0')
+ await page.locator('#'+id).click()
  await page.locator('#'+id+'Hour').selectOption(hour12)
  await page.locator('#'+id+'Minute').selectOption(time.slice(3,5))
  await page.locator('#'+id+'Period').selectOption(hour24>=12?'PM':'AM')
+ await page.locator('#'+id+'Done').click()
 }
 
 
@@ -571,6 +573,12 @@ test('CR-022: weekly and status Deleted cards use Malaysia-week End, filter and 
       assert.deepEqual(await ids(),['deleted-monday','deleted-sunday'])
       await deletedCard.click()
       assert.deepEqual(await ids(),['regular'])
+      await page.locator('[data-view="deleted"]').click()
+      assert.deepEqual(await ids(),['deleted-after','deleted-before','deleted-monday','deleted-no-end','deleted-sunday'])
+      assert.equal(await page.locator('#summaryRow strong').first().innerText(),'5','Deleted view counts all historical logically deleted tasks')
+      await page.locator('#globalSearch').fill('deleted-before');await page.locator('#searchBtn').click()
+      assert.deepEqual(await ids(),['deleted-before'],'Deleted history supports searching')
+      await page.locator('#clearSearchBtn').click()
       await page.locator('[data-view="all"]').click()
       assert.equal(await page.locator('[data-task-id]').count(),fixture.length)
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'Page overflow at '+width)
@@ -647,4 +655,38 @@ test('UX-02: long-lived tab updates Malaysia Today and weekly data at midnight w
   await page.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')))
   await page.waitForFunction(()=>document.querySelector('#summaryRow strong')?.textContent==='1')
  }finally{await ctx.close()}
+}))
+
+test('CR-026 Task Close/Delete uses selectable AM/PM End time without premature persistence',async()=>harness(async({browser,url,api})=>{
+  const ctx=await browser.newContext({viewport:{width:390,height:844},timezoneId:'America/Los_Angeles'}),page=await ctx.newPage();
+  try{
+    const records=[];
+    for(const status of ['Closed','Deleted']){
+      records.push({status,task:await api('/api/tasks',{customerName:'Customer A',taskTitle:'CR026 '+status,status:'KIV'})});
+    }
+    await page.goto(url);await page.locator('[data-api-status="connected"]').waitFor();
+    await page.locator('[data-view="all"]').click();
+    for(const {status,task:t} of records){
+      await page.locator(`[data-task-id="${t.taskId}"]`).dblclick();
+      await page.locator('#taskStatus').click();
+      page.once('dialog',dialog=>dialog.accept());
+      await page.getByRole('option',{name:status,exact:true}).click();
+      await page.locator('#timeDialog').waitFor();
+      assert.equal(await page.locator('#timeCreatedDate').isDisabled(),true);
+      assert.equal(await page.locator('#timeCreatedClock').isDisabled(),true);
+      assert.equal(await page.locator('#timeEndClockPeriod').count(),0,'End time is one visible field before opening');
+      assert.equal((await api('/api/tasks/'+t.taskId,undefined,'GET')).status,'KIV','Status not persisted before Save Time');
+      const end=new Date(Date.parse(t.created)+60000+8*3600000).toISOString().slice(0,16);
+      await page.locator('#timeEndDate').fill(end.slice(0,10));
+      await selectLogTime(page,'timeEndClock',end.slice(11));
+      assert.match(await page.locator('#timeEndClock').innerText(),/AM|PM/);
+      await page.locator('#timeForm button[type="submit"]').click();
+      await page.locator('#timeDialog').waitFor({state:'hidden'});
+      const persisted=await api('/api/tasks/'+t.taskId,undefined,'GET');
+      assert.equal(persisted.status,status);
+      assert.ok(persisted.end);
+      await page.locator('#taskDialog .icon-button[data-close="taskDialog"]').click();
+      await page.locator('#taskDialog').waitFor({state:'hidden'});
+    }
+  }finally{await ctx.close()}
 }))

@@ -1,6 +1,6 @@
 export const STATUSES = ['Work in Progress', 'Pending with Customer', 'KIV', 'Closed', 'Deleted'] as const
 export type Status = typeof STATUSES[number]
-export type View = 'weekly' | 'status' | 'all'
+export type View = 'weekly' | 'status' | 'all' | 'deleted'
 export interface Task { taskId: string; customerName: string; taskTitle: string; taskDescription: string | null; note: string | null; created: string; end: string | null; status: Status; trackerLink?: string | null; timeSpentMinutes?: number }
 export interface Customer { name: string; color: string }
 export const ACTIVE = new Set<string>(STATUSES.slice(0, 3))
@@ -28,7 +28,7 @@ function isCarryOver(t: Task, bounds: { start: number; end: number }) {
 }
 export function viewTasks(tasks: Task[], view: View, query = '', bounds = weekBounds()) {
   const q = query.trim().toLocaleLowerCase('en-US')
-  return tasks.filter(t => view === 'all' || isCarryOver(t, bounds) || (epoch(t.created) >= bounds.start && epoch(t.created) < bounds.end && t.status !== 'Deleted'))
+  return tasks.filter(t => view === 'deleted' ? t.status === 'Deleted' : view === 'all' || isCarryOver(t, bounds) || (epoch(t.created) >= bounds.start && epoch(t.created) < bounds.end && t.status !== 'Deleted'))
     .filter(t => !q || SEARCH_FIELDS.some(f => String(t[f] ?? '').toLocaleLowerCase('en-US').includes(q)))
     .sort((a,b) => a.customerName.localeCompare(b.customerName, undefined, { sensitivity:'base' }) || a.taskId.localeCompare(b.taskId))
 }
@@ -40,6 +40,7 @@ export function deletedThisWeek(tasks: Task[], query = '', bounds = weekBounds()
   )
 }
 export function groupsFor(tasks: Task[], view: View, bounds = weekBounds()): Group[] {
+  if (view === 'deleted') return [['Deleted', tasks.filter(t => t.status === 'Deleted')]]
   if (view === 'weekly') return [['Carry Over', tasks.filter(t => isCarryOver(t, bounds))], ['New This Week', tasks.filter(t => epoch(t.created) >= bounds.start && epoch(t.created) < bounds.end && t.status !== 'Deleted')]]
   if (view === 'status') return STATUSES.slice(0,4).map(s => [s, tasks.filter(t => t.status === s)])
   return [['All Tasks', tasks]]
