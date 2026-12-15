@@ -1,4 +1,13 @@
 'use strict';
+async function selectTaskClock(page,id,time) {
+  const hour24=Number(time.slice(0,2)),hour12=String(hour24%12||12).padStart(2,'0');
+  await page.locator('#'+id).click();
+  await page.locator('#'+id+'Hour').selectOption(hour12);
+  await page.locator('#'+id+'Minute').selectOption(time.slice(3,5));
+  await page.locator('#'+id+'Period').selectOption(hour24>=12?'PM':'AM');
+  await page.locator('#'+id+'Done').click();
+}
+
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -110,7 +119,8 @@ test('browser acceptance: create, auto-save, status groups, close flow and Excel
       const p = Object.fromEntries(parts.filter(x => x.type !== 'literal').map(x => [x.type, x.value]));
       return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`;
     });
-    await page.locator('#timeEnd').fill(malaysiaLocalEnd);
+    await page.locator('#timeEndDate').fill(malaysiaLocalEnd.slice(0,10));
+    await selectTaskClock(page,'timeEndClock',malaysiaLocalEnd.slice(11));
     await page.locator('#timeForm button[type="submit"]').click();
     await page.locator('#timeDialog').waitFor({ state: 'hidden' });
     await page.locator('#taskDialog .icon-button[data-close="taskDialog"]').click();
@@ -252,18 +262,24 @@ test('P0-015 UI: Edit Time rejects End before Created and Created after existing
     await page.locator('#editTimeBtn').click();
     await page.locator('#timeDialog').waitFor({ state: 'visible' });
 
-    const createdValue = await page.locator('#timeCreated').inputValue();
-    const endValue = await page.locator('#timeEnd').inputValue();
     const toLocalInput = epoch => new Date(epoch + 8 * 60 * 60 * 1000).toISOString().slice(0, 16);
-    const createdEpoch = Date.parse(`${createdValue}:00+08:00`);
-    await page.locator('#timeEnd').fill(toLocalInput(createdEpoch - 60_000));
+    const createdEpoch = Date.parse(task.created);
+    const endEpoch = Date.parse(task.end);
+    assert.equal(await page.locator('#timeCreatedDate').inputValue(),toLocalInput(createdEpoch).slice(0,10));
+    assert.match(await page.locator('#timeCreatedClock').innerText(),/AM|PM/);
+    const earlier=toLocalInput(createdEpoch - 60_000);
+    await page.locator('#timeEndDate').fill(earlier.slice(0,10));
+    await selectTaskClock(page,'timeEndClock',earlier.slice(11));
     await page.locator('#timeForm button[type="submit"]').click();
     await page.locator('#timeDialogError').filter({ hasText: 'End cannot be earlier than Created.' }).waitFor();
     assert.equal(await page.locator('#timeDialog').isVisible(), true);
 
-    const endEpoch = Date.parse(`${endValue}:00+08:00`);
-    await page.locator('#timeEnd').fill(endValue);
-    await page.locator('#timeCreated').fill(toLocalInput(endEpoch + 60_000));
+    const endValue=toLocalInput(endEpoch);
+    await page.locator('#timeEndDate').fill(endValue.slice(0,10));
+    await selectTaskClock(page,'timeEndClock',endValue.slice(11));
+    const later=toLocalInput(endEpoch + 60_000);
+    await page.locator('#timeCreatedDate').fill(later.slice(0,10));
+    await selectTaskClock(page,'timeCreatedClock',later.slice(11));
     await page.locator('#timeForm button[type="submit"]').click();
     await page.locator('#timeDialogError').filter({ hasText: 'End cannot be earlier than Created.' }).waitFor();
     const persisted = await fetch(`${baseUrl}/api/tasks/${task.taskId}`).then(response => response.json());
