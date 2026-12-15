@@ -1,3 +1,14 @@
+# 2026-12-15 — CR-027 Log Time comment column and task selector headers merged; App v0.2.1; deployment pending
+
+**GitHub delivery complete.** [PR #29](https://github.com/jaronhoh/Task-Tracker/pull/29) squash-merged to main as `c957f195947066d0021571bc5ab08e6238b642dc`. [CI #49462374899](https://github.com/jaronhoh/Task-Tracker/actions/runs/49462374899) SUCCESS at tested head `15d1bfe2161f0611ac3fd8c5eaba6f056a9a3133`: 20 frontend + 69 API/D1 + 20 Chromium tests = **109/109**; TypeScript and final framework build passed. All seven changed files were verified byte-identical between tested head and merge commit.
+
+- Log Time: added **Task Description / Comment** after Task Title, using saved Log Time description, preserving multi-line values, search, six-column date groups, and mobile contained scrolling.
+- New/Edit Log Time: aligned non-selectable **Task Title / Task Description / Customer Name** dropdown headers, preserving search, keyboard/selection and Add Custom Task.
+- Version advanced to **App v0.2.1** in package and lockfile. No schema, API, production data, URL or permissions changes. PRD §14 records requirements and acceptance.
+- **Sites:** Not deployed in this Chat; last documented production remains **Sites v17 / App v0.2.0**. Deploy CR-027 using Work and the established original Site project `appgprj_6ad0f51ede5c8191bb6ab29c1b9b8979` at https://task-tracker-jaron-migration.jaron-hoh.chatgpt.site/. Reuse the passing CI for identical source; verify source commit and artifact, preserve D1 DB and Owner-only policy, then verify live table and both dialogs without writing production data. Record actual new Sites version and Deployment ID.
+
+---
+
 # 2026-12-15 — CR-026 Daxonet Personal Workspace v0.2.0 deployed to production
 
 [Original Site](https://task-tracker-jaron-migration.jaron-hoh.chatgpt.site/) · **Sites v17** · published successfully at 11:57 MYT. This supersedes the earlier pending-release notes below.
