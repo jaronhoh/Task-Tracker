@@ -62,7 +62,7 @@ test('CR-025 responsive header navigation and fixed release footer', async()=>{
         const tabs=header.getByRole('tablist',{name:'Workspace',exact:true})
         assert.equal(await tabs.count(),1,'Workspace navigation moved inside header')
         assert.equal(await header.locator('h1').innerText(),'Daxonet Personal Workspace')
-        assert.match(await header.getByTestId('header-version').innerText(),/^v\\d+(?:\\.\\d+)+$/)
+        assert.match(await header.getByTestId('header-version').innerText(),/^v\d+(?:\.\d+)+$/)
         assert.equal(await page.locator('main').getByRole('tablist',{name:'Workspace',exact:true}).count(),0,'No duplicate workspace tabs in main')
         assert.equal(await header.getByText('API Connected',{exact:true}).count(),0,'API badge not visible')
         assert.equal(await header.getByText('Malaysia Time · UTC+8',{exact:true}).count(),0,'Timezone label not visible')
