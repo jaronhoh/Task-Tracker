@@ -5,9 +5,11 @@ const fs=require('node:fs'),path=require('node:path');
 const evidence=process.env.TASK_TRACKER_EVIDENCE_DIR||'.sites-runtime/log-browser';
 async function selectLogTime(page,id,time){
  const hour24=Number(time.slice(0,2)),hour12=String(hour24%12||12).padStart(2,'0')
+ await page.locator('#'+id).click()
  await page.locator('#'+id+'Hour').selectOption(hour12)
  await page.locator('#'+id+'Minute').selectOption(time.slice(3,5))
  await page.locator('#'+id+'Period').selectOption(hour24>=12?'PM':'AM')
+ await page.locator('#'+id+'Done').click()
 }
 
 for(const width of [1440,390])for(const theme of ['light','dark'])test(`Log Time Chromium ${width}px ${theme}: linked/custom edit, five-column table, date separator and history`,async()=>{
@@ -59,6 +61,8 @@ test('CR-025 responsive header navigation and fixed release footer', async()=>{
         const header=page.locator('header')
         const tabs=header.getByRole('tablist',{name:'Workspace',exact:true})
         assert.equal(await tabs.count(),1,'Workspace navigation moved inside header')
+        assert.equal(await header.locator('h1').innerText(),'Daxonet Personal Workspace')
+        assert.match(await header.getByTestId('header-version').innerText(),/^v\\d+(?:\\.\\d+)+$/)
         assert.equal(await page.locator('main').getByRole('tablist',{name:'Workspace',exact:true}).count(),0,'No duplicate workspace tabs in main')
         assert.equal(await header.getByText('API Connected',{exact:true}).count(),0,'API badge not visible')
         assert.equal(await header.getByText('Malaysia Time · UTC+8',{exact:true}).count(),0,'Timezone label not visible')
@@ -72,7 +76,7 @@ test('CR-025 responsive header navigation and fixed release footer', async()=>{
         })
         assert.ok(metrics.navRight<=metrics.headerRight+1,'Workspace nav stays inside header viewport')
         if(width===1440)assert.ok(metrics.navLeft>metrics.brandRight,'Workspace tabs positioned right of title on desktop')
-        else assert.ok(metrics.navTop>=metrics.brandBottom,'Mobile tabs wrap below title')
+        else assert.ok(metrics.navTop<metrics.brandBottom,'Mobile tabs stay aligned on the brand row')
         const footer=page.getByRole('contentinfo',{name:'Application version'})
         const stamp=await footer.getByTestId('release-meta').textContent()
         assert.match(stamp,/^App v\d+(?:\.\d+)+ · Updated \d{4}-\d{2}-\d{2} \d{2}:\d{2} MYT$/)
