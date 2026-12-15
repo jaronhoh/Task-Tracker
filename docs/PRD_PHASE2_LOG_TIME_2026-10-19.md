@@ -17,7 +17,7 @@ This is an **append-only** PRD. Historic acceptance text remains for traceabilit
 | §8 CR-017–019 | Released at Sites v14 | Independent search, Edit ordinary-field Auto Save, explicit atomic Save Time, row double-click/Enter; **old Edit/Delete table-action claims are superseded by §9**. |
 | §9 CR-020/021 | Released at Sites v15 | `Date | Hours` heading; five-column Log Time table with no Actions/Edit/Delete buttons. |
 | §10 CR-022/023 & H0–H4 | **Draft PR #20; NOT LIVE** | New Deleted this-Malaysia-week card uses task End; 12-hour picker; reliability, backup/access, touch/midnight and maintenance. Do not claim published until a new native Sites release is verified. |
-| §13 CR-026 — Daxonet Personal Workspace UI | **Development PR #28; awaiting CI; NOT DEPLOYED** | Rename application, show bundled app version, keep workspace tabs aligned with logo including mobile; dedicated Deleted history; unified AM/PM time picker for Log Time and Close/Delete; Task Title above Customer. |
+| §13 CR-026 — Daxonet Personal Workspace UI | **GitHub PR #28 MERGED; CI 109/109 PASS; NOT DEPLOYED** | Rename application, show bundled app version, keep workspace tabs aligned with logo including mobile; dedicated Deleted history; unified AM/PM time picker for Log Time and Close/Delete; Task Title above Customer. |
 | §12 CR-025 — Header tabs + minimal footer | **GitHub PR #26 MERGED; CI 108/108 PASS; NOT DEPLOYED** | Header workspace tabs moved right; header badges removed; footer displays bundled app version and actual build time. Sites version remains separately tracked. |
 | §11 CR-024 — Internal API Only | **Request guards TESTED in draft; native Owner authorization NOT VERIFIED** | No public/third-party API offering; preserve strictly protected same-site React→D1 internal endpoints; verify owner-only API authorization separately for all routes. |
 
@@ -414,5 +414,6 @@ It does **not** prove that a **logged-in non-Owner** would be rejected, nor that
 
 ### 13.5 Delivery status
 
-- GitHub development branch: `feat/daxonet-workspace-ui-20261215`; PR [#28](https://github.com/jaronhoh/Task-Tracker/pull/28).
-- CI and merge: **pending verification** at drafting time. Production native Sites version/deployment: **not changed by this GitHub work**.
+- GitHub implementation: [PR #28](https://github.com/jaronhoh/Task-Tracker/pull/28) **MERGED** to `main`, merge SHA `6a5042df541a913cc83dfdccc42895b4f321fb11`; tested head `8cd2583153f63d0727adb318cccf9ea7cdbb1250`.
+- Exact-head [Sites React acceptance CI #49456632509](https://github.com/jaronhoh/Task-Tracker/actions/runs/49456632509) **SUCCESS**: 20 React/model tests + 69 API/D1 tests + 20 Chromium browser tests = **109 passed, 0 failed**. Includes 390px and 1440px header behavior, existing Log Time regressions, historical Deleted view and new Close/Delete AM/PM time-picker save test.
+- Production native Sites version/deployment: **not changed by this GitHub work**. GitHub merge does not publish the Site. Keep original project, current v15 deployment (last user-relayed verification), latest saved v16 and D1 separate.
